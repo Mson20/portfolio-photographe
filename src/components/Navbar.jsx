@@ -22,7 +22,7 @@ export default function Navbar() {
       ${scrolled || menuOpen ? 'bg-black/90 backdrop-blur-sm' : 'bg-transparent'}`}>
 
       <div className="flex justify-between items-center">
-        <span className="text-sm font-medium tracking-widest uppercase">Saamson</span>
+        <span className="text-sm font-medium tracking-widest uppercase">Saam</span>
 
         {/* Liens desktop */}
         <div className="hidden md:flex gap-8">

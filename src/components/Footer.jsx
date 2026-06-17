@@ -14,7 +14,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-xs text-gray-600">© 2026 Saamson — Tous droits réservés</p>
+        <p className="text-xs text-gray-600">© 2026 Saam — Tous droits réservés</p>
 
       </div>
     </footer>
