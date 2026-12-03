@@ -15,7 +15,9 @@ export default function Gallery() {
     ? ['Toutes', 'Nouveautés', ...categoriesFixes.slice(1)]
     : categoriesFixes
 
-  const liste = filtre === 'Toutes' ? oeuvres : oeuvres.filter(o => o.categorie === filtre)
+  const liste = filtre === 'Toutes' ? oeuvres
+    : filtre === 'Nouveautés' ? oeuvres.filter(o => o.nouveau)
+    : oeuvres.filter(o => o.categorie === filtre)
 
   return (
     <section id="oeuvres" className="section gallery">

@@ -6,8 +6,9 @@ export const BEHOLD_FEED_URL = 'https://feeds.behold.so/uTPrRBWcOr0zqNDJKZG9'
 
 import { useEffect, useState } from 'react'
 import { oeuvres as catalogue } from './oeuvres'
+import { titreDepuisHashtags } from './titres'
 
-const CACHE_KEY = 'artsbysaam-insta-v1'
+const CACHE_KEY = 'artsbysaam-insta-v2'
 const CACHE_MS = 6 * 60 * 60 * 1000 // 6 h : chaque visiteur ne recharge le flux qu'une fois toutes les 6 h
 
 // Code du post Instagram à partir de son lien (…/p/CODE/ ou …/reel/CODE/)
@@ -16,14 +17,6 @@ const codeDuLien = url => (url || '').match(/\/(?:p|reel|tv)\/([^/?#]+)/)?.[1]
 const imageDuPost = p =>
   p.sizes?.full?.mediaUrl || p.sizes?.large?.mediaUrl || p.thumbnailUrl ||
   (p.mediaType !== 'VIDEO' ? p.mediaUrl : null)
-
-// Titre automatique pour une nouvelle toile : première ligne de la légende, sans emojis
-const titreAuto = caption => {
-  const ligne = (caption || '').split('\n').map(l => l.trim()).find(Boolean) || ''
-  const propre = ligne.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim()
-  if (!propre) return 'Nouvelle œuvre'
-  return propre.length > 48 ? propre.slice(0, 46).trimEnd() + '…' : propre
-}
 
 async function chargerFlux() {
   try {
@@ -37,7 +30,7 @@ async function chargerFlux() {
   const posts = (Array.isArray(data) ? data : data.posts || []).map(p => ({
     code: codeDuLien(p.permalink),
     image: imageDuPost(p),
-    caption: p.prunedCaption ?? p.caption ?? '',
+    hashtags: p.hashtags || [],
     date: p.timestamp,
   })).filter(p => p.code && p.image)
 
@@ -48,7 +41,7 @@ async function chargerFlux() {
 // Fusionne le catalogue (titres, catégories choisis à la main) avec les posts Instagram récents :
 // - un post déjà au catalogue prend l'image actuelle d'Instagram (si tu changes la couverture, le site suit),
 //   sauf s'il a « imageFixe: true » dans oeuvres.js (image recadrée à la main)
-// - un nouveau post apparaît tout seul en tête de galerie, dans « Nouveautés »
+// - un nouveau post apparaît tout seul en tête de galerie, avec un titre tiré de ses hashtags (voir titres.js)
 function fusionner(posts) {
   const parCode = new Map(posts.map(p => [p.code, p]))
   const connus = new Set(catalogue.map(o => o.insta).filter(Boolean))
@@ -58,8 +51,7 @@ function fusionner(posts) {
     .map(p => ({
       id: `insta-${p.code}`,
       src: p.image,
-      titre: titreAuto(p.caption),
-      categorie: 'Nouveautés',
+      ...titreDepuisHashtags(p.hashtags),
       technique: 'Acrylique sur toile',
       annee: p.date ? new Date(p.date).getFullYear() : undefined,
       insta: p.code,
