@@ -1,44 +1,26 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { motion } from 'framer-motion'
 
-// Les champs du formulaire définis en dehors du composant
-const champs = [
-  { name: 'nom',        label: 'Nom complet',      type: 'text',  placeholder: 'Nom' },
-  { name: 'email',      label: 'Email',             type: 'email', placeholder: 'Email' },
-]
+const vide = { nom: '', email: '', message: '' }
 
 export default function Contact() {
-  // Un objet pour stocker tous les champs d'un coup
-  const [formData, setFormData] = useState({
-    nom: '',
-    email: '',
-    prestation: '',
-    date: '',
-    message: '',
-  })
+  const [form, setForm] = useState(vide)
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
 
-  // 3 états possibles : idle / sending / success / error
-  const [status, setStatus] = useState('idle')
+  const onChange = e => setForm({ ...form, [e.target.name]: e.target.value })
 
-  // Mise à jour d'un champ : on garde les autres valeurs avec ...formData
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault() // empêche le rechargement de la page
+  const onSubmit = async e => {
+    e.preventDefault()
     setStatus('sending')
-
     try {
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formData,
+        { ...form, prestation: '', date: '' },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       setStatus('success')
-      setFormData({ nom: '', email: '', prestation: '', date: '', message: '' })
+      setForm(vide)
     } catch (err) {
       console.error(err)
       setStatus('error')
@@ -46,92 +28,36 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 px-8 bg-neutral-950">
-      <div className="max-w-2xl mx-auto">
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center">
-          <h2 className="text-3xl font-medium text-white mb-4">Me contacter</h2>
-          <p className="text-gray-500 text-sm">
-            Une question, un mot sur une œuvre ? Je vous réponds sous 48h
-          </p>
-        </motion.div>
-
-        <motion.form
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-6">
-
-          {/* Champs générés avec .map() */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {champs.map(champ => (
-              <div key={champ.name} className="flex flex-col gap-2">
-                <label className="text-xs tracking-widest uppercase text-gray-500">
-                  {champ.label}
-                </label>
-                <input
-                  type={champ.type}
-                  name={champ.name}
-                  value={formData[champ.name]}
-                  onChange={handleChange}
-                  placeholder={champ.placeholder}
-                  required
-                  className="bg-transparent border border-white/10 text-white text-sm px-4 py-3 outline-none focus:border-white/40 transition-colors placeholder:text-gray-700"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Textarea message */}
-          <div className="flex flex-col gap-2">
-            <label className="text-xs tracking-widest uppercase text-gray-500">
-              Message
-            </label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              placeholder="Votre message..."
-              required
-              rows={5}
-              className="bg-transparent border border-white/10 text-white text-sm px-4 py-3 outline-none focus:border-white/40 transition-colors placeholder:text-gray-700 resize-none"
-            />
-          </div>
-
-          {/* Bouton d'envoi */}
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="border border-white/30 text-white text-xs tracking-widest uppercase py-4 hover:bg-white hover:text-black transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
-            {status === 'sending' ? 'Envoi en cours...' : 'Envoyer le message'}
-          </button>
-
-          {/* Feedback */}
-          {status === 'success' && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center text-sm text-green-400">
-              Message envoyé ! Je vous réponds sous 48h.
-            </motion.p>
-          )}
-          {status === 'error' && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center text-sm text-red-400">
-              Une erreur est survenue. Réessayez ou contactez-moi directement.
-            </motion.p>
-          )}
-
-        </motion.form>
+    <section id="contact" className="section contact">
+      <div className="section__head">
+        <p className="eyebrow">Contact</p>
+        <h2>Un mot sur une œuvre ?</h2>
+        <p className="section__sub">Une question, un message : je vous réponds sous 48 h.</p>
       </div>
+
+      <form className="form" onSubmit={onSubmit}>
+        <div className="form__row">
+          <label>
+            <span>Nom</span>
+            <input name="nom" value={form.nom} onChange={onChange} required autoComplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" value={form.email} onChange={onChange} required autoComplete="email" />
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows={5} value={form.message} onChange={onChange} required />
+        </label>
+
+        <button type="submit" className="btn btn--dark" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Envoi…' : 'Envoyer'}
+        </button>
+
+        {status === 'success' && <p className="form__ok">Merci, votre message est bien parti.</p>}
+        {status === 'error' && <p className="form__err">L’envoi a échoué. Réessayez ou écrivez-moi sur Instagram.</p>}
+      </form>
     </section>
   )
 }

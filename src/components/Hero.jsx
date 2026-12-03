@@ -1,28 +1,38 @@
 import { motion } from 'framer-motion'
-import './Hero.css'
+import { oeuvres } from '../data/oeuvres'
 
 export default function Hero() {
+  const nbOeuvres = oeuvres.length
+
   return (
-    <section className="hero">
-      <div className="hero-bg">
-        <img
-          src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1800&q=80"
-          alt="Pinceaux et peinture"
-          loading="eager"
-        />
-        <div className="hero-overlay" />
-      </div>
-      <div className="hero-content">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}>
-          <span className="hero-badge">PEINTURE ACRYLIQUE · PARIS</span>
-          <h1>Arts<br />by Saam</h1>
-          <p>Peintures acryliques sur toile : animaux, spiritualité, paysages.</p>
-          <a href="#portfolio" className="btn-primary">Voir les œuvres</a>
-        </motion.div>
-      </div>
+    <section id="top" className="hero">
+      <motion.div className="hero__text"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+        <p className="eyebrow">Peinture acrylique · Paris</p>
+        <h1>Arts <em>by</em> Saam</h1>
+        <p className="hero__lead">
+          Chaque toile est un refuge pour mes pensées.
+        </p>
+        <div className="hero__actions">
+          <a href="#oeuvres" className="btn btn--dark">Entrer dans la galerie</a>
+          <span className="hero__count">{nbOeuvres} œuvres exposées</span>
+        </div>
+      </motion.div>
+
+      <motion.figure className="hero__art"
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
+        <div className="frame">
+          <img src="/peintures/tigre.jpeg" alt="Tigre, acrylique sur toile" />
+        </div>
+        <figcaption className="cartel">
+          <span className="cartel__titre">Tigre</span>
+          <span className="cartel__meta">Acrylique sur toile</span>
+        </figcaption>
+      </motion.figure>
     </section>
   )
 }

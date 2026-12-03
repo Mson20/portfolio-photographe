@@ -1,3 +1,194 @@
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+/* ───────── Arts by Saam — galerie claire ───────── */
+
+:root {
+  --paper: #f6f3ee;
+  --paper-2: #efebe4;
+  --wall: #fbfaf7;
+  --ink: #1d1b18;
+  --ink-2: #5e5850;
+  --ink-3: #948c81;
+  --line: #dcd5ca;
+  --accent: #9a4a2e;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --max: 1240px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--ink); color: var(--paper); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+h1 em, h2 em, .nav__logo em { font-style: italic; color: var(--accent); }
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 1rem;
+}
+
+/* ───────── Boutons ───────── */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 1.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.btn--dark { background: var(--ink); color: var(--paper); }
+.btn--dark:hover { background: transparent; color: var(--ink); }
+.btn--line { background: transparent; color: var(--ink); }
+.btn--line:hover { background: var(--ink); color: var(--paper); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* ───────── Navigation ───────── */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  transition: background 0.35s, border-color 0.35s;
+  border-bottom: 1px solid transparent;
+}
+.nav--solid { background: rgba(246, 243, 238, 0.92); backdrop-filter: blur(10px); border-color: var(--line); }
+.nav__inner {
+  max-width: var(--max); margin: 0 auto; padding: 1.25rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo { font-family: var(--serif); font-size: 1.55rem; text-decoration: none; letter-spacing: 0.01em; }
+.nav__links { display: flex; gap: 2.4rem; }
+.nav__links a, .nav__mobile a {
+  font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; color: var(--ink-2); transition: color 0.2s;
+}
+.nav__links a:hover { color: var(--ink); }
+.nav__insta { color: var(--accent) !important; }
+.nav__burger { display: none; background: none; border: 0; width: 28px; height: 18px; position: relative; cursor: pointer; }
+.nav__burger span { position: absolute; left: 0; right: 0; height: 1px; background: var(--ink); transition: transform 0.3s, top 0.3s; }
+.nav__burger span:first-child { top: 4px; }
+.nav__burger span:last-child { top: 13px; }
+.nav__burger.is-open span:first-child { top: 9px; transform: rotate(45deg); }
+.nav__burger.is-open span:last-child { top: 9px; transform: rotate(-45deg); }
+.nav__mobile { display: flex; flex-direction: column; gap: 1.4rem; padding: 1rem 2rem 2rem; }
+
+/* ───────── Cadres & cartels ───────── */
+.frame {
+  background: var(--wall);
+  padding: clamp(10px, 1.6vw, 22px);
+  box-shadow: 0 1px 2px rgba(29, 27, 24, 0.06), 0 14px 34px -18px rgba(29, 27, 24, 0.35);
+}
+.frame img { width: 100%; height: auto; }
+.frame--btn { border: 0; cursor: zoom-in; display: block; width: 100%; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s; }
+.frame--btn:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 22px 44px -18px rgba(29,27,24,0.45); }
+.frame--btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.cartel { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 1rem; }
+.cartel__titre { font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+.cartel__meta { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-3); }
+
+/* ───────── Hero ───────── */
+.hero {
+  max-width: var(--max); margin: 0 auto;
+  min-height: 100vh; padding: 8rem 2rem 4rem;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center;
+}
+.hero h1 { font-size: clamp(3.6rem, 9vw, 8rem); margin-bottom: 1.5rem; }
+.hero__lead { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); color: var(--ink-2); max-width: 26ch; line-height: 1.35; }
+.hero__actions { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.6rem; flex-wrap: wrap; }
+.hero__count { font-size: 0.8rem; color: var(--ink-3); letter-spacing: 0.06em; }
+.hero__art { max-width: 430px; justify-self: end; width: 100%; }
+
+/* ───────── Sections ───────── */
+.section { max-width: var(--max); margin: 0 auto; padding: 7rem 2rem; }
+.section__head { text-align: center; margin-bottom: 3.5rem; }
+.section__head h2, .about h2 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.section__sub { color: var(--ink-2); margin-top: 1rem; }
+
+/* ───────── Galerie ───────── */
+.gallery { border-top: 1px solid var(--line); }
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.8rem; margin-bottom: 4rem; }
+.filter {
+  background: none; border: 0; padding: 0.35rem 0; cursor: pointer;
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+  border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+}
+.filter:hover { color: var(--ink); }
+.filter.is-active { color: var(--ink); border-color: var(--ink); }
+
+.wall { columns: 3 300px; column-gap: 3.5rem; }
+.piece { break-inside: avoid; margin: 0 0 3.5rem; }
+
+.gallery__more { text-align: center; color: var(--ink-2); margin-top: 1.5rem; font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+.gallery__more a { color: var(--accent); }
+
+.lightbox .yarl__button { color: var(--ink); filter: none; }
+.lightbox .yarl__slide_title { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--ink); }
+.lightbox .yarl__slide_description { color: var(--ink-2); }
+.lightbox .yarl__slide_captions_container { background: rgba(246, 243, 238, 0.85); }
+
+/* ───────── L'artiste ───────── */
+.about {
+  display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 6rem; align-items: center;
+  border-top: 1px solid var(--line);
+}
+.about__art { max-width: 400px; }
+.about__text p:not(.eyebrow) { color: var(--ink-2); margin-bottom: 1.1rem; max-width: 52ch; }
+.about h2 { margin-bottom: 1.8rem; }
+.quote {
+  font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.3;
+  border-left: 2px solid var(--accent); padding-left: 1.4rem; margin: 2.2rem 0 2.4rem;
+}
+
+/* ───────── Contact ───────── */
+.contact { border-top: 1px solid var(--line); max-width: 760px; }
+.form { display: flex; flex-direction: column; gap: 1.6rem; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.form label { display: flex; flex-direction: column; gap: 0.5rem; }
+.form label span { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+.form input, .form textarea {
+  background: transparent; border: 0; border-bottom: 1px solid var(--line);
+  padding: 0.6rem 0; font: inherit; color: var(--ink); outline: none; resize: vertical;
+  transition: border-color 0.2s;
+}
+.form input:focus, .form textarea:focus { border-color: var(--ink); }
+.form .btn { align-self: flex-start; margin-top: 0.6rem; }
+.form__ok { color: #3f6b3a; }
+.form__err { color: #a3352b; }
+
+/* ───────── Footer ───────── */
+.footer {
+  border-top: 1px solid var(--line);
+  max-width: var(--max); margin: 0 auto; padding: 2.5rem 2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.8rem; color: var(--ink-3);
+}
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* ───────── Responsive ───────── */
+@media (max-width: 860px) {
+  .nav__links { display: none; }
+  .nav__burger { display: block; }
+  .hero { grid-template-columns: 1fr; gap: 3.5rem; padding-top: 7rem; min-height: auto; }
+  .hero__art { justify-self: center; max-width: 340px; }
+  .about { grid-template-columns: 1fr; gap: 3.5rem; }
+  .about__art { max-width: 320px; margin: 0 auto; }
+  .section { padding: 5rem 1.5rem; }
+  .wall { column-gap: 2rem; }
+  .piece { margin-bottom: 2.5rem; }
+  .form__row { grid-template-columns: 1fr; }
+  .footer { flex-direction: column; text-align: center; }
+}

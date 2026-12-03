@@ -1,75 +1,78 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Lightbox from 'yet-another-react-lightbox'
+import Captions from 'yet-another-react-lightbox/plugins/captions'
 import 'yet-another-react-lightbox/styles.css'
-import { peintures } from '../data/photos'
-import './Gallery.css'
-
-const categories = ['Toutes', 'Animaux', 'Spirituel', 'Paysages']
+import 'yet-another-react-lightbox/plugins/captions.css'
+import { oeuvres, categories } from '../data/oeuvres'
 
 export default function Gallery() {
   const [filtre, setFiltre] = useState('Toutes')
-  const [lightboxIndex, setLightboxIndex] = useState(-1)
+  const [index, setIndex] = useState(-1)
 
-  const oeuvres = filtre === 'Toutes'
-    ? peintures
-    : peintures.filter(p => p.category === filtre)
+  const liste = filtre === 'Toutes' ? oeuvres : oeuvres.filter(o => o.categorie === filtre)
 
-  const slides = oeuvres.map(p => ({ src: p.src, title: p.title }))
+  const slides = liste.map(o => ({
+    src: o.src,
+    alt: o.titre,
+    title: o.titre,
+    description: [o.technique, o.annee].filter(Boolean).join(' · '),
+  }))
 
   return (
-    <section id="portfolio" className="gallery-section">
+    <section id="oeuvres" className="section gallery">
+      <div className="section__head">
+        <p className="eyebrow">La collection</p>
+        <h2>Œuvres</h2>
+      </div>
 
-      {/* Titre */}
-      <motion.div className="gallery-header"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}>
-        <span className="section-label">Galerie</span>
-        <h2>Mes œuvres</h2>
-        <p className="peintures-intro">
-          Peintures acryliques sur toile : animaux, spiritualité, paysages.
-        </p>
-      </motion.div>
-
-      {/* Filtres */}
-      <div className="filter-tabs">
-        {categories.map(cat => (
-          <button key={cat}
-            className={`filter-tab ${filtre === cat ? 'active' : ''}`}
-            onClick={() => { setFiltre(cat); setLightboxIndex(-1) }}>
-            {cat}
+      <div className="filters" role="tablist">
+        {categories.map(c => (
+          <button key={c}
+            role="tab"
+            aria-selected={filtre === c}
+            className={`filter ${filtre === c ? 'is-active' : ''}`}
+            onClick={() => { setFiltre(c); setIndex(-1) }}>
+            {c}
           </button>
         ))}
       </div>
 
-      {/* Masonry pleine largeur */}
-      <div className="masonry">
-        <AnimatePresence>
-          {oeuvres.map((p, i) => (
-            <motion.div key={p.id}
-              className="masonry-item"
+      <motion.div layout className="wall">
+        <AnimatePresence mode="popLayout">
+          {liste.map((o, i) => (
+            <motion.figure key={o.id}
               layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3, delay: i * 0.05 }}
-              onClick={() => setLightboxIndex(i)}>
-              <img src={p.src} alt={p.title} loading="lazy" />
-              <div className="masonry-overlay">
-                <span className="masonry-cat">{p.technique}</span>
-                <span className="masonry-title">{p.title}</span>
-              </div>
-            </motion.div>
+              className="piece"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, delay: Math.min(i * 0.03, 0.3) }}>
+              <button className="frame frame--btn" onClick={() => setIndex(i)} aria-label={`Agrandir ${o.titre}`}>
+                <img src={o.src} alt={o.titre} loading="lazy" />
+              </button>
+              <figcaption className="cartel">
+                <span className="cartel__titre">{o.titre}</span>
+                <span className="cartel__meta">{[o.technique, o.annee].filter(Boolean).join(' · ')}</span>
+              </figcaption>
+            </motion.figure>
           ))}
         </AnimatePresence>
-      </div>
+      </motion.div>
+
+      <p className="gallery__more">
+        Les nouvelles toiles arrivent d’abord sur Instagram —{' '}
+        <a href="https://www.instagram.com/saam.art5/" target="_blank" rel="noreferrer">@saam.art5</a>
+      </p>
 
       <Lightbox
-        open={lightboxIndex >= 0}
-        close={() => setLightboxIndex(-1)}
-        index={lightboxIndex}
+        open={index >= 0}
+        close={() => setIndex(-1)}
+        index={index}
         slides={slides}
+        plugins={[Captions]}
+        styles={{ container: { backgroundColor: 'rgba(246, 243, 238, 0.97)' } }}
+        className="lightbox"
       />
     </section>
   )

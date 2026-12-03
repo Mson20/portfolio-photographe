@@ -3,18 +3,19 @@ import Hero from './components/Hero'
 import Gallery from './components/Gallery'
 import About from './components/About'
 import Contact from './components/Contact'
+import Footer from './components/Footer'
 
-
-function App() {
+export default function App() {
   return (
-    <div className="bg-black text-white">
+    <>
       <Navbar />
-      <Hero />
-      <Gallery />
-      <About/>
-      <Contact/>
-    </div>
+      <main>
+        <Hero />
+        <Gallery />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
-
-export default App
