@@ -9,7 +9,7 @@ const ACR = 'Acrylique sur toile'
 
 export const oeuvres = [
   {
-    id: 'lumiere-et-fleur', src: '/peintures/lumiere-et-fleur.jpg', titre: 'Lumière et fleur', categorie: 'Spirituel', technique: ACR, annee: 2026, insta: 'DgNqqpWxVi6',
+    id: 'lumiere-et-fleur', src: '/peintures/lumiere-et-fleur.jpg', titre: 'Lampe à huile et Karthigai poo', categorie: 'Spirituel', technique: ACR, annee: 2026, insta: 'DgNqqpWxVi6',
     description: `🪔 November 27 - மாவீரர் நாள், Great Heroes’ Day ❤️💛
 
 On November 27, 1982, Lt. Shankar fell, the first of them. Since then, this date has belonged to everyone who gave their life in the Tamil liberation struggle.
