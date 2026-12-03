@@ -48,9 +48,6 @@ export default function Gallery() {
               <figcaption className="cartel">
                 <span className="cartel__titre">{o.titre}</span>
                 <span className="cartel__meta">{meta(o)}</span>
-                {o.description && (
-                  <button className="cartel__desc" onClick={() => setIndex(i)}>{o.description}</button>
-                )}
                 {o.credit && <span className="cartel__credit">D’après {o.credit}</span>}
                 {o.insta && (
                   <a className="cartel__insta" href={lienInsta(o.insta)} target="_blank" rel="noreferrer">

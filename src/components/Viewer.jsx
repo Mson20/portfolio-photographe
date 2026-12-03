@@ -47,7 +47,6 @@ export default function Viewer({ liste, index, setIndex }) {
               <p className="eyebrow">{o.categorie} · {index + 1} / {liste.length}</p>
               <h3>{o.titre}</h3>
               <p className="cartel__meta">{meta(o)}</p>
-              {o.description && <p className="viewer__desc">{o.description}</p>}
               {o.credit && <p className="cartel__credit">D’après une œuvre de {o.credit}</p>}
               {o.insta && (
                 <a className="btn btn--line viewer__insta" href={`https://www.instagram.com/p/${o.insta}/`} target="_blank" rel="noreferrer">
