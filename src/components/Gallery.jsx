@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Lightbox from 'yet-another-react-lightbox'
-import Captions from 'yet-another-react-lightbox/plugins/captions'
-import 'yet-another-react-lightbox/styles.css'
-import 'yet-another-react-lightbox/plugins/captions.css'
+import Viewer from './Viewer'
 import { oeuvres, categories } from '../data/oeuvres'
+
+const meta = o => [o.technique, o.annee].filter(Boolean).join(' · ')
+const lienInsta = code => `https://www.instagram.com/p/${code}/`
 
 export default function Gallery() {
   const [filtre, setFiltre] = useState('Toutes')
@@ -12,18 +12,12 @@ export default function Gallery() {
 
   const liste = filtre === 'Toutes' ? oeuvres : oeuvres.filter(o => o.categorie === filtre)
 
-  const slides = liste.map(o => ({
-    src: o.src,
-    alt: o.titre,
-    title: o.titre,
-    description: [o.technique, o.annee].filter(Boolean).join(' · '),
-  }))
-
   return (
     <section id="oeuvres" className="section gallery">
       <div className="section__head">
         <p className="eyebrow">La collection</p>
         <h2>Œuvres</h2>
+        <p className="section__sub">{oeuvres.length} œuvres, de la plus récente à la plus ancienne.</p>
       </div>
 
       <div className="filters" role="tablist">
@@ -53,7 +47,16 @@ export default function Gallery() {
               </button>
               <figcaption className="cartel">
                 <span className="cartel__titre">{o.titre}</span>
-                <span className="cartel__meta">{[o.technique, o.annee].filter(Boolean).join(' · ')}</span>
+                <span className="cartel__meta">{meta(o)}</span>
+                {o.description && (
+                  <button className="cartel__desc" onClick={() => setIndex(i)}>{o.description}</button>
+                )}
+                {o.credit && <span className="cartel__credit">D’après {o.credit}</span>}
+                {o.insta && (
+                  <a className="cartel__insta" href={lienInsta(o.insta)} target="_blank" rel="noreferrer">
+                    Voir sur Instagram ↗
+                  </a>
+                )}
               </figcaption>
             </motion.figure>
           ))}
@@ -65,15 +68,7 @@ export default function Gallery() {
         <a href="https://www.instagram.com/saam.art5/" target="_blank" rel="noreferrer">@saam.art5</a>
       </p>
 
-      <Lightbox
-        open={index >= 0}
-        close={() => setIndex(-1)}
-        index={index}
-        slides={slides}
-        plugins={[Captions]}
-        styles={{ container: { backgroundColor: 'rgba(246, 243, 238, 0.97)' } }}
-        className="lightbox"
-      />
+      <Viewer liste={liste} index={index} setIndex={setIndex} />
     </section>
   )
 }

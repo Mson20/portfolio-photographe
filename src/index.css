@@ -99,6 +99,20 @@ h1 em, h2 em, .nav__logo em { font-style: italic; color: var(--accent); }
 .cartel { display: flex; flex-direction: column; gap: 0.1rem; margin-top: 1rem; }
 .cartel__titre { font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
 .cartel__meta { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--ink-3); }
+.cartel__desc {
+  background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer;
+  margin-top: 0.7rem; font-size: 0.9rem; line-height: 1.55; color: var(--ink-2);
+  white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cartel__desc:hover { color: var(--ink); }
+.cartel__desc:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cartel__credit { margin-top: 0.45rem; font-size: 0.72rem; color: var(--ink-3); font-style: italic; }
+.cartel__insta {
+  margin-top: 0.55rem; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); text-decoration: none; align-self: flex-start;
+}
+.cartel__insta:hover { text-decoration: underline; }
 
 /* ───────── Hero ───────── */
 .hero {
@@ -135,10 +149,38 @@ h1 em, h2 em, .nav__logo em { font-style: italic; color: var(--accent); }
 .gallery__more { text-align: center; color: var(--ink-2); margin-top: 1.5rem; font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
 .gallery__more a { color: var(--accent); }
 
-.lightbox .yarl__button { color: var(--ink); filter: none; }
-.lightbox .yarl__slide_title { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--ink); }
-.lightbox .yarl__slide_description { color: var(--ink-2); }
-.lightbox .yarl__slide_captions_container { background: rgba(246, 243, 238, 0.85); }
+
+/* ───────── Fiche œuvre (plein écran) ───────── */
+.viewer {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  padding: 4.5rem 5rem;
+}
+.viewer__body {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr); gap: 4rem;
+  align-items: center; width: 100%; max-width: 1200px; max-height: 100%;
+}
+.viewer__art { display: flex; justify-content: center; }
+.viewer__art img {
+  max-height: calc(100vh - 9rem); width: auto; max-width: 100%; object-fit: contain;
+  background: var(--wall); padding: 14px;
+  box-shadow: 0 1px 2px rgba(29,27,24,0.06), 0 18px 40px -20px rgba(29,27,24,0.45);
+}
+.viewer__text { max-height: calc(100vh - 9rem); overflow-y: auto; padding-right: 0.5rem; }
+.viewer__text h3 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 2.4rem; line-height: 1.1; }
+.viewer__desc { white-space: pre-line; color: var(--ink-2); margin-top: 1.6rem; line-height: 1.7; }
+.viewer__text .cartel__credit { display: block; margin-top: 1.2rem; }
+.viewer__insta { margin-top: 2rem; }
+.viewer__close, .viewer__nav {
+  position: absolute; background: none; border: 0; cursor: pointer; color: var(--ink);
+  font-family: var(--serif); line-height: 1; padding: 0.5rem 0.8rem; opacity: 0.6; transition: opacity 0.2s;
+}
+.viewer__close:hover, .viewer__nav:hover { opacity: 1; }
+.viewer__close { top: 1rem; right: 1.2rem; font-size: 2.6rem; }
+.viewer__nav { top: 50%; transform: translateY(-50%); font-size: 3.4rem; }
+.viewer__nav--prev { left: 0.8rem; }
+.viewer__nav--next { right: 0.8rem; }
 
 /* ───────── L'artiste ───────── */
 .about {
@@ -191,4 +233,13 @@ h1 em, h2 em, .nav__logo em { font-style: italic; color: var(--accent); }
   .piece { margin-bottom: 2.5rem; }
   .form__row { grid-template-columns: 1fr; }
   .footer { flex-direction: column; text-align: center; }
+  .viewer { padding: 3.5rem 1.2rem 1.5rem; align-items: flex-start; overflow-y: auto; }
+  .viewer__body { grid-template-columns: 1fr; gap: 1.8rem; max-height: none; }
+  .viewer__art img { max-height: 60vh; padding: 8px; }
+  .viewer__text { max-height: none; overflow: visible; }
+  .viewer__text h3 { font-size: 1.9rem; }
+  .viewer__nav { top: auto; bottom: 1rem; transform: none; font-size: 2.2rem; position: fixed; opacity: 1; background: var(--wall); border-radius: 999px; width: 3rem; height: 3rem; padding: 0; box-shadow: 0 6px 18px -8px rgba(29,27,24,0.4); }
+  .viewer__nav--prev { left: 1rem; }
+  .viewer__nav--next { right: 1rem; }
+  .viewer__text { padding-bottom: 4rem; }
 }
