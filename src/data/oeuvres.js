@@ -2,6 +2,7 @@
 // Pour ajouter une toile : mets l'image dans /public/peintures et ajoute une ligne ici.
 // description : le texte de ton post Instagram (sans les hashtags)
 // insta : le code du post (instagram.com/p/<code>)
+// imageFixe : true pour garder l'image d'ici au lieu de la couverture Instagram
 
 export const categories = ['Toutes', 'Animaux', 'Fleurs & paysages', 'Figures', 'Spirituel', 'Personnages', 'Dessins']
 
@@ -29,11 +30,11 @@ So I painted two hands. One holds the light, the other the flower. What we keep,
     description: `He laid down his sword 🗡️. There was no one left to protect…`,
   },
   {
-    id: 'tigre-en-marche', src: '/peintures/tigre-en-marche.jpg', titre: 'Tigre en marche', categorie: 'Animaux', technique: ACR, annee: 2026, insta: 'Dfh2LGExGrE',
+    id: 'tigre-en-marche', imageFixe: true, src: '/peintures/tigre-en-marche.jpg', titre: 'Tigre en marche', categorie: 'Animaux', technique: ACR, annee: 2026, insta: 'Dfh2LGExGrE',
     description: `In Tamil culture, the tiger is more than just an animal. It’s the strength, courage and pride of a people. 🐅`,
   },
   {
-    id: 'jesus-fleurs', src: '/peintures/jesus-fleurs.jpg', titre: 'Jésus, champ de tulipes', categorie: 'Spirituel', technique: ACR, annee: 2026, insta: 'DfafjFtRiET',
+    id: 'jesus-fleurs', imageFixe: true, src: '/peintures/jesus-fleurs.jpg', titre: 'Jésus, champ de tulipes', categorie: 'Spirituel', technique: ACR, annee: 2026, insta: 'DfafjFtRiET',
     description: `For my 30th painting, I wanted to mark the moment with something special. That’s why I decided to paint Jesus, but not the way we usually see him. Here, he isn’t suffering or solemn: he’s laughing, head tilted toward the sky, eyes closed, simply happy.
 
 He’s surrounded by a field of red, yellow, pink and purple tulips under a wide blue sky. His white robe stands out among all those colors, and a few flowers even bloom in front of him, as if he’s part of the landscape.
@@ -46,7 +47,7 @@ With this canvas, I wanted to show a Jesus full of life and light, a simple and 
     description: `🦌🩷`,
   },
   {
-    id: 'lys-de-feu', src: '/peintures/lys-de-feu.jpg', titre: 'Karthigai poo', categorie: 'Fleurs & paysages', technique: ACR, annee: 2026, insta: 'DfNWGiYRvZ5',
+    id: 'lys-de-feu', imageFixe: true, src: '/peintures/lys-de-feu.jpg', titre: 'Karthigai poo', categorie: 'Fleurs & paysages', technique: ACR, annee: 2026, insta: 'DfNWGiYRvZ5',
     description: `The Karthigai poo ❤️💛, the national flower of Tamil Eelam, opens every year in the month of Karthigai, when lamps 🪔 are lit in remembrance chose black for absence, for the silence of those who are no longer here. At its centre, the petals rise like flames: the red of sacrifice ❤️, the yellow of the light we keep carrying 💛.
 
 It is a flower that grows in the hardest soil and does not bend. It looks like our people.

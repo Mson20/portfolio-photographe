@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import { oeuvres } from '../data/oeuvres'
+import { useOeuvres } from '../data/instagram'
 
 export default function Hero() {
-  const nbOeuvres = oeuvres.length
+  const nbOeuvres = useOeuvres().length
 
   return (
     <section id="top" className="hero">

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Viewer from './Viewer'
-import { oeuvres, categories } from '../data/oeuvres'
+import { categories as categoriesFixes } from '../data/oeuvres'
+import { useOeuvres } from '../data/instagram'
 
 const meta = o => [o.technique, o.annee].filter(Boolean).join(' · ')
 const lienInsta = code => `https://www.instagram.com/p/${code}/`
@@ -9,6 +10,10 @@ const lienInsta = code => `https://www.instagram.com/p/${code}/`
 export default function Gallery() {
   const [filtre, setFiltre] = useState('Toutes')
   const [index, setIndex] = useState(-1)
+  const oeuvres = useOeuvres()
+  const categories = oeuvres.some(o => o.nouveau)
+    ? ['Toutes', 'Nouveautés', ...categoriesFixes.slice(1)]
+    : categoriesFixes
 
   const liste = filtre === 'Toutes' ? oeuvres : oeuvres.filter(o => o.categorie === filtre)
 
@@ -46,7 +51,7 @@ export default function Gallery() {
                 <img src={o.src} alt={o.titre} loading="lazy" />
               </button>
               <figcaption className="cartel">
-                <span className="cartel__titre">{o.titre}</span>
+                <span className="cartel__titre">{o.titre}{o.nouveau && <span className="badge-new">Nouveau</span>}</span>
                 <span className="cartel__meta">{meta(o)}</span>
                 {o.credit && <span className="cartel__credit">D’après {o.credit}</span>}
                 {o.insta && (
