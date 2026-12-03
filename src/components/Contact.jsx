@@ -16,7 +16,14 @@ export default function Contact() {
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        { ...form, prestation: '', date: '' },
+        {
+          // Plusieurs noms pour chaque champ, pour coller à n'importe quel modèle EmailJS
+          nom: form.nom, name: form.nom, from_name: form.nom, user_name: form.nom,
+          email: form.email, user_email: form.email, from_email: form.email, reply_to: form.email,
+          message: form.message,
+          title: `Message de ${form.nom}`, subject: `Message de ${form.nom}`,
+          time: new Date().toLocaleString('fr-FR'),
+        },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       setStatus('success')
