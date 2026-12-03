@@ -1,30 +1,6 @@
 import { motion } from 'framer-motion'
 import './Pricing.css'
 
-const tarifsPhoto = [
-  {
-    nom: 'Essentiel',
-    prix: 299,
-    desc: 'Idéal pour un portrait ou un shooting solo',
-    features: ['2h de shooting', '20 photos retouchées', 'Galerie privée en ligne', 'Utilisation personnelle'],
-    popular: false,
-  },
-  {
-    nom: 'Pro',
-    prix: 599,
-    desc: 'Parfait pour les mariages et événements',
-    features: ['6h de shooting', '80 photos retouchées', 'Galerie privée en ligne', 'Utilisation commerciale', 'Album photo offert'],
-    popular: true,
-  },
-  {
-    nom: 'Premium',
-    prix: 999,
-    desc: 'La formule complète sans compromis',
-    features: ['Journée entière', '150 photos retouchées', 'Galerie privée en ligne', 'Utilisation commerciale', 'Album photo offert', 'Vidéo souvenir courte'],
-    popular: false,
-  },
-]
-
 const tarifsPeinture = [
   {
     nom: 'Petit format',
@@ -78,7 +54,7 @@ function CardsSection({ tarifs }) {
             ))}
           </ul>
           <a href="#contact" className="pricing-btn">
-            {t.taille ? 'Commander' : 'Choisir ce forfait'}
+            Commander
           </a>
         </motion.div>
       ))}
@@ -94,17 +70,12 @@ export default function Pricing() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}>
         <h2>Tarifs</h2>
-        <p>Des prix clairs, sans mauvaise surprise</p>
+        <p>Des œuvres originales, des prix clairs</p>
       </motion.div>
 
       <div className="pricing-block">
-        <h3 className="pricing-block-title">📷 Photographie</h3>
-        <CardsSection tarifs={tarifsPhoto} />
-      </div>
-
-      <div className="pricing-block">
         <h3 className="pricing-block-title">🎨 Peintures sur toile</h3>
-        <p className="pricing-block-sub">Sur commande à partir de 200€ — <a href="#contact">me contacter</a></p>
+        <p className="pricing-block-sub">Une idée de sujet ou de format ? <a href="#contact">Parlons de votre commande</a></p>
         <CardsSection tarifs={tarifsPeinture} />
       </div>
     </section>

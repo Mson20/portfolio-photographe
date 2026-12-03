@@ -5,7 +5,7 @@ export default function About() {
     <section id="about" className="py-24 px-8 bg-neutral-950">
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
 
-        {/* Photo */}
+        {/* Image */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -14,7 +14,7 @@ export default function About() {
           className="overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800"
-            alt="Saamson artiste"
+            alt="Atelier de peinture"
             loading="lazy"
             className="w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
           />
@@ -30,20 +30,20 @@ export default function About() {
 
           <p className="text-xs tracking-[.2em] uppercase text-gray-500">À propos</p>
           <h2 className="text-3xl font-medium text-white leading-snug">
-            Capturer l'instant.<br />Créer l'émotion.
+            Peindre ce que l'on ressent.<br />Créer l'émotion.
           </h2>
           <p className="text-gray-400 leading-relaxed">
-            Passionné par les deux faces de l'art visuel, l'objectif et le pinceau. 
-            Je photographie ce que le monde m'offre et je peins ce que mon imagination 
-            me dicte. Chaque cliché, chaque toile est une façon différente de voir et 
-            de ressentir le monde qui nous entoure.
+            Le pinceau est ma façon de raconter le monde. Je peins à l'acrylique
+            sur toile ce que mon imagination me dicte : la force d'un animal,
+            la lumière d'un paysage, la paix d'une scène spirituelle. Chaque toile
+            est une pièce unique.
           </p>
 
           {/* Valeurs */}
           <div className="flex flex-col gap-3 mt-2">
             {[
-              { titre: 'Photographie', desc: 'Églises, nature, animaux, capter la beauté du quotidien' },
               { titre: 'Peinture acrylique', desc: 'Animaux, spiritualité, paysages sur toile' },
+              { titre: 'Pièces uniques', desc: 'Chaque toile est peinte entièrement à la main' },
               { titre: 'Passion & authenticité', desc: 'Chaque œuvre reflète un regard sincère sur le monde' },
             ].map(val => (
               <div key={val.titre} className="flex gap-4 items-start">

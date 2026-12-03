@@ -6,8 +6,6 @@ import { motion } from 'framer-motion'
 const champs = [
   { name: 'nom',        label: 'Nom complet',      type: 'text',  placeholder: 'Nom' },
   { name: 'email',      label: 'Email',             type: 'email', placeholder: 'Email' },
-  { name: 'prestation', label: 'Type de prestation',type: 'text',  placeholder: 'Mariage, portrait...' },
-  { name: 'date',       label: 'Date souhaitée',    type: 'date',  placeholder: '' },
 ]
 
 export default function Contact() {
@@ -56,9 +54,9 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-12 text-center">
-          <h2 className="text-3xl font-medium text-white mb-4">Travaillons ensemble</h2>
+          <h2 className="text-3xl font-medium text-white mb-4">Me contacter</h2>
           <p className="text-gray-500 text-sm">
-            Décrivez votre projet et je vous réponds sous 48h
+            Une question, un mot sur une œuvre ? Je vous réponds sous 48h
           </p>
         </motion.div>
 
@@ -99,7 +97,7 @@ export default function Contact() {
               name="message"
               value={formData.message}
               onChange={handleChange}
-              placeholder="Décrivez votre projet..."
+              placeholder="Votre message..."
               required
               rows={5}
               className="bg-transparent border border-white/10 text-white text-sm px-4 py-3 outline-none focus:border-white/40 transition-colors placeholder:text-gray-700 resize-none"

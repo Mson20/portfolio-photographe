@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 const liens = [
   { label: 'Galerie', id: 'portfolio' },
   { label: 'À propos', id: 'about' },
-  { label: 'Tarifs', id: 'pricing' },
   { label: 'Contact', id: 'contact' },
 ]
 
@@ -22,7 +21,7 @@ export default function Navbar() {
       ${scrolled || menuOpen ? 'bg-black/90 backdrop-blur-sm' : 'bg-transparent'}`}>
 
       <div className="flex justify-between items-center">
-        <span className="text-sm font-medium tracking-widest uppercase">Saam</span>
+        <span className="text-sm font-medium tracking-widest uppercase">Arts by Saam</span>
 
         {/* Liens desktop */}
         <div className="hidden md:flex gap-8">
